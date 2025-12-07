@@ -19,7 +19,8 @@ return new class extends Migration
             $table->string('middle_name')->nullable();
             $table->string('last_name');
             $table->string('phone_number');
-            $table->dateTime('created_at')->useCurrent();
+            $table->string('role');
+            $table->datetime('created_at')->useCurrent();
             $table->softDeletes('deleted_at', 0);
         });
 
