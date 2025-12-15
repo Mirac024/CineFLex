@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Theater extends Model
 {
+    public $timestamps = false;
     protected $fillable = [
         'name',
         'city_id',
         'street_name',
-        'house_number',
+        'house_numbeer',
         'zip_code',
     ];
 
