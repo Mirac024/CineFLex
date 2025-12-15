@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\AuditLog;
+use App\Enums\ActionType;
+use Illuminate\Support\Facades\Auth;
 
 class CategoriesController extends Controller
 {
@@ -21,15 +24,23 @@ class CategoriesController extends Controller
         return view('categories.create');
     }
 
-    public function store()
+    public function store(Auth $auth)
     {
         request()->validate([
             'name' => 'required',
         ]);
 
-        Category::create([
+        $category = Category::create([
             'name' => request('name'),
         ]);
+
+        /*AuditLog::create([
+            'entity' => Category::class,
+            'action_type' => ActionType::CREATE,
+            'affected_id' => $category->id,
+        ]);*/
+
+        return redirect('/categories');
     }
 
     public function show(Category $category)
@@ -56,11 +67,25 @@ class CategoriesController extends Controller
             'name' => request('name'),
         ]);
 
+        /*AuditLog::create([
+            'entity' => Category::class,
+            'action_type' => ActionType::UPDATE,
+            'affected_id' => $category->id
+        ]);*/
+
         return redirect('/categories');
     }
 
     public function destroy(Category $category)
     {
+        $category->delete();
 
+        /*AuditLog::create([
+            'entity' => Category::class,
+            'action_type' => ActionType::DELETE,
+            'affected_id' => $category->id
+        ]);*/
+
+        return redirect('/categories');
     }
 }
