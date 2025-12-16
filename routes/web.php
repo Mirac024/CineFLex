@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\locationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
@@ -10,12 +11,7 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-
-
-
 //route::get('/Cinemas', [Cinemas::class, 'cinemasCreate'])->name('Cinemas');
-
-
 
 // Login routes
 route::get('/Auth', [AuthController::class, 'index'])->name('login');
@@ -35,19 +31,20 @@ Route::post('/registratie', [AuthController::class, 'registratie'])->name('regis
 
 
 //cinemas routes
-Route::get('/Edit', function () {
-    return view('Cinemas.cinemasEdit');
-})->name('Edit');
+//Route::get('/Edit', function () {
+//    return view('Cinemas.cinemasEdit');
+//})->name('Edit');
+
 
 Route::get('/Cinemas', [CinemaController::class, 'showCinemas'])->name('Cinemas');
 
-Route::get('/Create', function () {
-    return view('Cinemas.cinemaCreate');
-})->name('Create.page');
+//Route::get('/Create', function () {
+//    return view('Cinemas.cinemaCreate');
+//})->name('Create.page');
 
 
 
-Route::get('/Cinemas/createcinema', [CinemaController::class, 'showCreateCinema'])->name('createcinema.show');
+Route::get('/Cinemas/createcinema', [CinemaController::class, 'showCreateCinema'])->name('createcinema');
 Route::post('/Cinemas/createcinema', [CinemaController::class, 'CreateCinemas'])->name('createcinema.post');
 
 Route::get('/Cinemas/{id}/edit', [CinemaController::class, 'showEditCinema'])->name('cinema.edit');
@@ -57,5 +54,12 @@ Route::post('/Cinemas/{id}/edit', [CinemaController::class, 'EditCinema'])->name
 Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->name('cinema.delete');
 
 
+//location
+Route::get('/locations/locationDashboard', [LocationController::class, 'showLocation'])->name('locations');
+Route::get('/locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
+Route::get('/locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
 
 
+Route::post('/locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
+Route::post('/locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
+Route::post('/locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');

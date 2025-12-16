@@ -10,7 +10,7 @@
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
 <div class="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
-    <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">
+    <h1 class="text-3xl font-bold text-center text-black mb-6">
         Create a Cinema
     </h1>
 
@@ -18,7 +18,6 @@
         @csrf
         @method('post')
 
-        <!-- Cinema name -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Cinema name
@@ -27,11 +26,33 @@
                 type="text"
                 name="name"
                 placeholder="Enter cinema name"
-                class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
             >
         </div>
 
-        <!-- Street name -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                City
+            </label>
+
+            <select
+                name="city_id"
+                class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
+                required
+            >
+                <option value="" disabled selected>
+                    Select a city
+                </option>
+
+                @foreach ($cities as $city)
+                    <option value="{{ $city->id }}">
+                        {{ $city->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Street name
@@ -40,11 +61,10 @@
                 type="text"
                 name="street_name"
                 placeholder="Enter street name"
-                class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
             >
         </div>
 
-        <!-- House number -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 House number
@@ -53,11 +73,10 @@
                 type="number"
                 name="house_numbeer"
                 placeholder="Enter house number"
-                class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
             >
         </div>
 
-        <!-- Zip code -->
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Zip code
@@ -66,14 +85,14 @@
                 type="text"
                 name="zip_code"
                 placeholder="Enter zip code"
-                class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
             >
         </div>
 
         <!-- Submit button -->
         <button
             type="submit"
-            class="w-full bg-indigo-600 text-white font-semibold py-2 rounded-lg hover:bg-indigo-700 transition duration-200"
+            class="w-full bg-orange-600 text-white font-semibold py-2 rounded-lg hover:bg-orange-700 transition duration-200"
         >
             Create
         </button>

@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('theaters', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-
             $table->string('street_name');
             $table->string('house_numbeer');
             $table->string('zip_code');

@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use App\Models\City;
 use Illuminate\Database\Eloquent\Model;
 
 class Theater extends Model
@@ -20,8 +20,12 @@ class Theater extends Model
         return $this->hasMany(Hall::class);
     }
 
+//    public function city()
+//    {
+//        return $this->hasMany(City::class);
+//    }
     public function city()
     {
-        return $this->hasMany(City::class);
+        return $this->belongsTo(City::class);
     }
 }
