@@ -1,4 +1,4 @@
-<form method="POST" action="{{ route('/requestresetA') }}">
+<form method="POST" action="{{ route('/requestReset') }}">
     @csrf
 
     <input name="email" type="email" required>

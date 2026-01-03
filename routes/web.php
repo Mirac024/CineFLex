@@ -8,4 +8,4 @@ Route::get('/', function () {
 });
 
 Route::get('/forgot-password', [AuthController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
-Route::post('/requestreset', [AuthController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
+Route::post('requestReset', [AuthController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
