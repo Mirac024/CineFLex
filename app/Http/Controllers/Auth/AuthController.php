@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use PhpParser\Error;
+use function Laravel\Prompts\error;
 
 class AuthController extends Controller
 {
@@ -23,9 +25,12 @@ class AuthController extends Controller
             'email' => 'required|email',
         ]);
 
-        $user = User::where('email')->$request['email'];
+        $email = User::where('email', $request->email)->value('email');
 
-        dd($user);
+        if(!$email)
+        {
+            return back()->withErrors(['this email does not exist']);
+        }
 
         $status = Password::sendResetLink(
             $request->only('email')
