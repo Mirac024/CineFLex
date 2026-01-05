@@ -10,12 +10,9 @@ class Film extends Model
         'title',
         'bio',
         'genre_id',
+        'age_rating',
         'duration',
         'front_cover',
-    ];
-
-    protected $guarded = [
-        'age_rating',
     ];
 
     public function RequestedFIlm()
