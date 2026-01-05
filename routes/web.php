@@ -1,50 +1,50 @@
 <?php
 
-use App\Http\Controllers\locationController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\FilmController;
+use App\Http\Controllers\GenreController;
+use App\Models\Film;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
 use App\Http\Controllers\AdminsController;
+use App\Http\Controllers\locationController;
 
 
-
-// Homepagina
 Route::get('/', function () {
-    return view('home');
-})->name('home');
+    $films = Film::latest()->take(10)->get();
+    return view('home', compact('films'));
+});
 
-//route::get('/Cinemas', [Cinemas::class, 'cinemasCreate'])->name('Cinemas');
-
-// Login routes
-route::get('/Auth', [AuthController::class, 'index'])->name('login');
-//Route::get('/login', [AuthController::class, 'index'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-
-// Registratie routes
-Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');
-Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
-//Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
+Route::get('/login', [LoginController::class, 'show']);
+Route::post('/login', [LoginController::class, 'login']);
 
 
-//
-//Route::get('/register', function () {
-//    return view('Auth.registrationPage');
-//})->name('register.page');
+Route::get('/films', [FilmController::class, 'index']);
+Route::get('/films/create', [FilmController::class, 'create']);
+Route::post('/films', [FilmController::class, 'store']);
+Route::get('/films/{id}', [FilmController::class, 'show']);
+Route::get('/films/{id}/edit', [FilmController::class, 'edit']);
+Route::put('/films/{id}', [FilmController::class, 'update']);
+Route::delete('/films/{id}', [FilmController::class, 'destroy']);
+
+Route::get('/genres', [GenreController::class, 'index']);
+Route::get('/genres/create', [GenreController::class, 'create']);
+Route::post('/genres', [GenreController::class, 'store']);
+
+Route::get('/genres/{id}/edit', [GenreController::class, 'edit']);
+Route::put('/genres/{id}', [GenreController::class, 'update']);
+Route::delete('/genres/{id}', [GenreController::class, 'destroy']);
 
 
-//cinemas routes
-//Route::get('/Edit', function () {
-//    return view('Cinemas.cinemasEdit');
-//})->name('Edit');
 
+
+Route::get('/logout', function () {
+    session()->forget('user_id');
+    return redirect('/login');
+});
 
 Route::get('/Cinemas', [CinemaController::class, 'showCinemas'])->name('Cinemas');
-
-//Route::get('/Create', function () {
-//    return view('Cinemas.cinemaCreate');
-//})->name('Create.page');
-
-
 
 Route::get('/Cinemas/createcinema', [CinemaController::class, 'showCreateCinema'])->name('createcinema');
 Route::post('/Cinemas/createcinema', [CinemaController::class, 'CreateCinemas'])->name('createcinema.post');
@@ -68,18 +68,6 @@ Route::post('/locations/locationCreate', [LocationController::class, 'CreateLoca
 
 
 
-//Admins
-//
-//Route::get('/locations/locationDashboard', [LocationController::class, 'showLocation'])->name('locations');
-//Route::get('/locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
-//Route::get('/locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
-//
-//
-//Route::post('/locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
-//Route::post('/locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
-//Route::post('/locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
-
-
 // Admin routes
 Route::get('/admins', [AdminsController::class, 'index'])->name('admins.index');
 Route::get('/admins/create', [AdminsController::class, 'create'])->name('admins.create');
@@ -90,3 +78,12 @@ Route::post('/admins/{id}/delete', [AdminsController::class, 'destroy'])->name('
 
 
 
+// Login routes
+route::get('/Auth', [AuthController::class, 'index'])->name('login');
+//Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+// Registratie routes
+Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');
+Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
+//Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
