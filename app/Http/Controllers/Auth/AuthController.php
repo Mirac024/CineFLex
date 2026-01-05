@@ -26,16 +26,9 @@ class AuthController extends Controller
             'email' => 'required|email',
         ]);
 
-        $email = User::where('email', $request->email)->value('email');
+        /*$email = User::where('email', $request->email)->value('email');*/
 
-        if(!$email)
-        {
-            return back()->withErrors(['this email does not exist']);
-        }
-
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        $status = Password::sendResetLink($request->only('email'));
 
         return $status === Password::ResetLinkSent
             ? back()->with('status', __($status))
@@ -53,11 +46,13 @@ class AuthController extends Controller
     public function storeNewPassword(Request $request)
     {
         $request->validate([
-            'token' => 'required',
+            'token' => ['required', 'string'],
             'email' => 'required|email',
             'password' => [
                 'required',
                 'confirmed',
+                'string',
+                'max:255',
                 PasswordRule::min(16)
                 ->mixedCase()
                 ->numbers()
@@ -84,8 +79,5 @@ class AuthController extends Controller
         return $status === Password::PASSWORD_RESET
             ? back()->with('status', __($status))
             : back()->withErrors(['email' => __($status)]);
-
     }
-
-
 }

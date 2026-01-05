@@ -1,6 +1,10 @@
 <form method="POST" action="/reset-password">
     @csrf
 
+    @if ($errors->any())
+        <div class="error">{{ $errors->first() }}</div>
+    @endif
+
     <input type="hidden" name="token" value="{{ $token }}">
     <input type="hidden" name="email" value="{{ $email }}">
 
