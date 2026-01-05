@@ -4,6 +4,8 @@ use App\Http\Controllers\locationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
+use App\Http\Controllers\AdminsController;
+
 
 
 // Homepagina
@@ -63,3 +65,28 @@ Route::get('/locations/locationCreate', [LocationController::class, 'ShowCreateL
 Route::post('/locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
 Route::post('/locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
 Route::post('/locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
+
+
+
+//Admins
+//
+//Route::get('/locations/locationDashboard', [LocationController::class, 'showLocation'])->name('locations');
+//Route::get('/locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
+//Route::get('/locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
+//
+//
+//Route::post('/locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
+//Route::post('/locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
+//Route::post('/locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
+
+
+// Admin routes
+Route::get('/admins', [AdminsController::class, 'index'])->name('admins.index');
+Route::get('/admins/create', [AdminsController::class, 'create'])->name('admins.create');
+Route::get('/admins/{id}/edit', [AdminsController::class, 'edit'])->name('admins.edit');
+Route::post('/admins', [AdminsController::class, 'store'])->name('admins.store');
+Route::post('/admins/{id}/update', [AdminsController::class, 'update'])->name('admins.update');
+Route::post('/admins/{id}/delete', [AdminsController::class, 'destroy'])->name('admins.delete');
+
+
+
