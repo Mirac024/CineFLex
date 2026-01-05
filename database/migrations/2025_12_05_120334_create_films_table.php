@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignIdFor(App\Models\Genre::class);
             $table->integer('duration');
             $table->string('age_rating');
+            $table->timestamps();
         });
     }
 
