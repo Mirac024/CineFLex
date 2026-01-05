@@ -10,26 +10,45 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
 
-    public function index()
+    public function show()
     {
-        return view('Auth.loginPage');
+        return view('Auth/login');
     }
-
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|string|email',
-            'password' => 'required|string',
-        ]);
+        $email = $request->email;
+        $password = $request->password;
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->route('home');
+        $user = User::where('email', $email)->first();
+
+
+        if (!$user) {
+            return back()->withErrors([
+                'email' => 'User bestaat niet'
+            ]);
         }
-        return back()->withErrors([
-            'email' => 'De ingevoerde gegevens zijn niet correct.',
-        ])->onlyInput('email');
+
+
+        if (!Hash::check($password, $user->password)) {
+            return back()->withErrors([
+                'email' => 'Wachtwoord is fout'
+            ]);
+        }
+
+
+        session(['user_id' => $user->id]);
+
+
+        if ($user->role === 'admin') {
+            return redirect('/admin');
+        }
+
+        if ($user->role === 'user') {
+            return redirect('/dashboard');
+        }
+
+        return redirect('/');
     }
 
 

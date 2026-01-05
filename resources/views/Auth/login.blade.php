@@ -44,6 +44,8 @@
                 Inloggen
             </button>
         </form>
+        <a href="{{ route('registratie.show') }}">ik heb nog geen account</a>
+
 
     </div>
 

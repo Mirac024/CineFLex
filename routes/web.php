@@ -16,8 +16,8 @@ Route::get('/', function () {
     return view('home', compact('films'));
 });
 
-Route::get('/login', [LoginController::class, 'show']);
-Route::post('/login', [LoginController::class, 'login']);
+Route::get('/login', [AuthController::class, 'show']);
+Route::post('/login', [AuthController::class, 'login']);
 
 
 Route::get('/films', [FilmController::class, 'index']);
