@@ -12,7 +12,7 @@ use Illuminate\Validation\Rules\Password as PasswordRule;
 use PhpParser\Error;
 use function Laravel\Prompts\error;
 
-class AuthController extends Controller
+class ForgotPasswordController extends Controller
 {
     public function forgotPasswordPage()
     {

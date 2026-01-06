@@ -11,8 +11,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
 use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\locationController;
-
-use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
 Route::get('/', function () {
     $films = Film::latest()->take(10)->get();
@@ -24,10 +23,10 @@ Route::middleware(CheckAdmin::class)->group(function () {
     Route::resource('categories', CategoriesController::class);
 });
 
-Route::get('/forgot-password', [AuthController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
-Route::post('requestReset', [AuthController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
-Route::get('/reset-password/{token}', [AuthController::class, 'resetPasswordPage'])->name('password.reset');
-Route::post('/reset-password', [AuthController::class, 'storeNewPassword'])->name('password updaten');
+Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
+Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
+Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'resetPasswordPage'])->name('password.reset');
+Route::post('/reset-password', [ForgotPasswordController::class, 'storeNewPassword'])->name('password updaten');
 
 
 Route::get('/login', [AuthController::class, 'show']);
@@ -94,10 +93,10 @@ Route::post('/admins/{id}/delete', [AdminsController::class, 'destroy'])->name('
 
 // Login routes
 route::get('/Auth', [AuthController::class, 'index'])->name('login');
-//Route::get('/login', [AuthController::class, 'index'])->name('login');
+//Route::get('/login', [ForgotPasswordController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 // Registratie routes
 Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');
 Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
-//Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
+//Route::post('/registratie', [ForgotPasswordController::class, 'registratie'])->name('registratie');
