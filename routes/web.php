@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CategoriesController;
+use App\Http\Middleware\CheckAdmin;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\FilmController;
@@ -15,6 +17,12 @@ Route::get('/', function () {
     $films = Film::latest()->take(10)->get();
     return view('home', compact('films'));
 });
+
+// centrale manager middleware hier kunnen alleen centrale managers dingen doen
+Route::middleware(CheckAdmin::class)->group(function () {
+    Route::resource('categories', CategoriesController::class);
+});
+
 
 Route::get('/login', [AuthController::class, 'show']);
 Route::post('/login', [AuthController::class, 'login']);

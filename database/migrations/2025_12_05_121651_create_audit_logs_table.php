@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
             $table->string('entity');
-            $table->dateTime('executed_at');
+            $table->dateTime('executed_at')->useCurrent();
             $table->integer('affected_id');
             $table->foreignIdFor(App\Models\User::class, 'executed_by');
             $table->string('action_type');
-            $table->jsonb('old_data');
+            $table->jsonb('old_data')->nullable();
             $table->jsonb('new_data');
         });
     }
