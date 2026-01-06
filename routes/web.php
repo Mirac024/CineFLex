@@ -12,6 +12,7 @@ use App\Http\Controllers\CinemaController;
 use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\locationController;
 
+use App\Http\Controllers\Auth\AuthController;
 
 Route::get('/', function () {
     $films = Film::latest()->take(10)->get();
@@ -22,6 +23,11 @@ Route::get('/', function () {
 Route::middleware(CheckAdmin::class)->group(function () {
     Route::resource('categories', CategoriesController::class);
 });
+
+Route::get('/forgot-password', [AuthController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
+Route::post('requestReset', [AuthController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
+Route::get('/reset-password/{token}', [AuthController::class, 'resetPasswordPage'])->name('password.reset');
+Route::post('/reset-password', [AuthController::class, 'storeNewPassword'])->name('password updaten');
 
 
 Route::get('/login', [AuthController::class, 'show']);
