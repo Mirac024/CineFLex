@@ -1,0 +1,47 @@
+:root{
+    --primary-color: #FF8000;
+    --secondary-color: #1A1A1A;
+    --third-color: #E6E6E6;
+}
+
+body{
+    font-family: sans-serif;
+    background-color: var(--primary-color);
+}
+
+.category-index-div-header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+h1{
+    color: var(--third-color);
+}
+
+h2{
+    color: var(--third-color);
+}
+
+p{
+    color: var(--third-color);
+}
+
+.category-index-div-body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--third-color);
+    border-radius: 25px;
+    background-color: var(--third-color);
+}
+
+.category-index-table{
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.category-index-table td{
+    border : 1px solid var(--third-color);
+    border-collapse: collapse;
+}

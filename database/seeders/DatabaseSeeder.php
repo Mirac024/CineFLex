@@ -24,5 +24,14 @@ class DatabaseSeeder extends Seeder
             'phone_number'  => '0623478349',
             'role'          =>  Roles::ADMIN
         ]);
+
+        User::create([
+            'email'         => 'testingforprogrammjng@gmail.com',
+            'password'      => 'Danny_Linden026!',
+            'first_name'    => 'Test',
+            'last_name'     => 'debug',
+            'phone_number'  => '0623478349',
+            'role'          =>  Roles::ADMIN
+        ]);
     }
 }

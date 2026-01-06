@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Hall extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'theater_id',
         'name',
