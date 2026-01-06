@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Enums\Roles;
 
 class AdminsController extends Controller
 {
@@ -41,7 +42,7 @@ class AdminsController extends Controller
             'email'        => $data['email'],
             'phone_number' => $data['phone_number'],
             'password'     => Hash::make($data['password']),
-            'role'         => 'admin', // 👈 KEY VERSCHIL
+            'role'         => Roles::MANAGER
         ]);
 
         return redirect()->route('admins.index');

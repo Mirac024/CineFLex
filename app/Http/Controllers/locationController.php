@@ -22,7 +22,6 @@ class locationController extends Controller
         return view('locations.locationCreate');
     }
 
-
     //create locations function
     public function CreateLocation(Request $request){
         $newcity = $request->validate([

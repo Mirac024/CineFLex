@@ -9,15 +9,12 @@ use App\Models\City;
 
 class CinemaController extends Controller
 {
-
-
     public function showCreateCinema()
     {
         $cities = City::all();
 
         return view('cinemas.cinemaCreate', compact('cities'));
     }
-
 
     public function showCinemas()
     {
@@ -36,8 +33,6 @@ class CinemaController extends Controller
         return view('cinemas.cinemasEdit', compact('cinema', 'cities'));
     }
 
-
-
     public function CreateCinemas(Request $request)
     {
         $data = $request->validate([
@@ -51,9 +46,7 @@ class CinemaController extends Controller
         $newCinema = Theater::create($data);
 
         return redirect()->route('Cinemas')->with('success', 'Account succesvol aangemaakt!');
-
     }
-
 
     public function EditCinema(Request $request, $id)
     {
@@ -72,14 +65,10 @@ class CinemaController extends Controller
         return redirect()->route('Cinemas')->with('success', 'Cinema succesvol bijgewerkt!');
     }
 
-
-
     public function deleteCinema(Request $request, $id)
     {
         $delete = Theater::findOrFail($id);
         $delete->delete();
         return redirect()->route('Cinemas');
     }
-
-
 }
