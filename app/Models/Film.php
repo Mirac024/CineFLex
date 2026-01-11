@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Film extends Model
 {
+    const CREATED_AT = null;
+    const UPDATED_AT = null;
     protected $fillable = [
         'title',
         'bio',

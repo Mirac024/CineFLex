@@ -12,7 +12,7 @@ class AuthController extends Controller
 
     public function show()
     {
-        return view('Auth/login');
+        return view('Auth.login');
     }
 
     public function login(Request $request)
@@ -41,11 +41,15 @@ class AuthController extends Controller
 
 
         if ($user->role === 'admin') {
-            return redirect('/admin');
+            return redirect('/Films');
+        }
+
+        if ($user->role === 'superadmin') {
+            return redirect('/Films');
         }
 
         if ($user->role === 'user') {
-            return redirect('/dashboard');
+            return redirect('/');
         }
 
         return redirect('/');
@@ -78,9 +82,9 @@ class AuthController extends Controller
             'password'     => Hash::make($data['password']),
             'role'         => 'user',
         ]);
-        Auth::login($user);
-        $request->session()->regenerate();
-        return redirect()->route('home');
+//        Auth::login($user);
+//        $request->session()->regenerate();
+        return redirect('/login');
 //        return redirect()->route('login')->with('success', 'Account succesvol aangemaakt!');
     }
 }

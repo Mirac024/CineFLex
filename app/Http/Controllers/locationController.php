@@ -10,35 +10,35 @@ class locationController extends Controller
    //routes
     public function showLocation(){
         $city = city::all();
-        return view('locations.locationDashboard', ['city' => $city]);
+        return view('Locations.locationDashboard', ['city' => $city]);
     }
 
     public function ShowEditLocation($id)
     {
         $place = city::findOrFail($id);
-        return view('locations.locationEdit', compact('place'));
+        return view('Locations.locationEdit', compact('place'));
     }
     public function ShowCreateLocation(){
-        return view('locations.locationCreate');
+        return view('Locations.locationCreate');
     }
 
 
-    //create locations function
+    //create Locations function
     public function CreateLocation(Request $request){
         $newcity = $request->validate([
             'name' => 'required|string',
         ]);
 
         $newcity = city::create($newcity);
-        return redirect()->route('locations')->with('success', 'Account succesvol aangemaakt!');
+        return redirect()->route('Locations')->with('success', 'Account succesvol aangemaakt!');
 
     }
 
     public function create()
     {
-        $cities = City::all(); // or orderBy('name')->get()
+        $cities = City::all();
 
-        return view('cinemas.cinemaCreate', compact('cities'));
+        return view('Cinemas.cinemaCreate', compact('cities'));
     }
 
     public function EditLocation(Request $request, $id ){
@@ -47,13 +47,13 @@ class locationController extends Controller
             'name' => 'required|string',
         ]);
         $location->update($data);
-        return redirect()->route('locations')->with('success', 'Account succesvol aangepast!');
+        return redirect()->route('Locations')->with('success', 'Account succesvol aangepast!');
     }
 
     public function DeleteLocation(Request $request, $id)
     {
       $delete = city:: findOrFail($id);
       $delete->delete();
-      return redirect()->route('locations')->with('success', 'Account succesvol verwijderd!');
+      return redirect()->route('Locations')->with('success', 'Account succesvol verwijderd!');
     }
 }

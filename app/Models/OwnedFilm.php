@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class OwnedFilm extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
-        'film_id',
-        'theater_id',
+        'App\Models\Film',
+        'App\Models\Theater',
         'expiration_date',
     ];
 
@@ -17,3 +19,4 @@ class OwnedFilm extends Model
         return $this->belongsTo(Film::class);
     }
 }
+

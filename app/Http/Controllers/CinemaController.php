@@ -15,7 +15,7 @@ class CinemaController extends Controller
     {
         $cities = City::all();
 
-        return view('cinemas.cinemaCreate', compact('cities'));
+        return view('Cinemas.cinemaCreate', compact('cities'));
     }
 
 
@@ -33,7 +33,7 @@ class CinemaController extends Controller
         $cinema = Theater::with('city')->findOrFail($id);
         $cities = City::all();
 
-        return view('cinemas.cinemasEdit', compact('cinema', 'cities'));
+        return view('Cinemas.cinemasEdit', compact('cinema', 'cities'));
     }
 
 

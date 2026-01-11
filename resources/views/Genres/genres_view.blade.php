@@ -13,7 +13,7 @@
 
     <div class="cfx-genres-header">
         <h1 class="cfx-genres-title">Genres</h1>
-        <a href="/genres/create" class="cfx-btn">+ Genre toevoegen</a>
+        <a href="/Genres/create" class="cfx-btn">+ Genre toevoegen</a>
     </div>
 
     <div class="cfx-genres-list">

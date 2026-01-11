@@ -7,6 +7,7 @@
     <title>Edit Admin</title>
     @vite('resources/css/app.css')
 </head>
+@include('navbar')
 
 <body class="bg-gray-100 min-h-screen p-10">
 
