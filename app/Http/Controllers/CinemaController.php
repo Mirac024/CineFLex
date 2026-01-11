@@ -18,19 +18,17 @@ class CinemaController extends Controller
 
     public function showCinemas()
     {
-        $cinemas = Theater::with('city')->get();
+        $theaters = Theater::with('city')->get();
 
-        return view('Cinemas.cinemasDashboard', ['cinemas' => $cinemas]);
-
-
+        return view('Cinemas.cinemasDashboard', ['theaters' => $theaters]);
     }
 
     public function showEditCinema($id)
     {
-        $cinema = Theater::with('city')->findOrFail($id);
+        $theater = Theater::with('city')->findOrFail($id);
         $cities = City::all();
 
-        return view('cinemas.cinemasEdit', compact('cinema', 'cities'));
+        return view('cinemas.cinemasEdit', compact('theater', 'cities'));
     }
 
     public function CreateCinemas(Request $request)
@@ -43,14 +41,14 @@ class CinemaController extends Controller
             'zip_code' => 'required|string',
         ]);
 
-        $newCinema = Theater::create($data);
+        $newTheater = Theater::create($data);
 
         return redirect()->route('Cinemas')->with('success', 'Account succesvol aangemaakt!');
     }
 
     public function EditCinema(Request $request, $id)
     {
-        $cinema = Theater::findOrFail($id);
+        $theater = Theater::findOrFail($id);
 
         $data = $request->validate([
             'name' => 'required|string',
@@ -60,7 +58,7 @@ class CinemaController extends Controller
             'zip_code' => 'required|string',
         ]);
 
-        $cinema->update($data);
+        $theater->update($data);
 
         return redirect()->route('Cinemas')->with('success', 'Cinema succesvol bijgewerkt!');
     }

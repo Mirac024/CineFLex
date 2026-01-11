@@ -14,14 +14,14 @@
         Edit Cinema
     </h1>
 
-    <form method="post" action="{{ route('cinema.update', $cinema->id) }}" class="space-y-5">
+    <form method="post" action="{{ route('cinema.update', $theater->id) }}" class="space-y-5">
         @csrf
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Name
             </label>
-            <input type="text" name="name" value="{{ $cinema->name }}"
+            <input type="text" name="name" value="{{ $theater->name }}"
                    class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500">
         </div>
 
@@ -52,7 +52,7 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Street name
             </label>
-            <input type="text" name="street_name" value="{{ $cinema->street_name }}"
+            <input type="text" name="street_name" value="{{ $theater->street_name }}"
                    class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500">
         </div>
 
@@ -60,7 +60,7 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 House number
             </label>
-            <input type="number" name="house_numbeer" value="{{ $cinema->house_numbeer }}"
+            <input type="number" name="house_numbeer" value="{{ $theater->house_numbeer }}"
                    class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500">
         </div>
 
@@ -68,7 +68,7 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">
                 Zip code
             </label>
-            <input type="text" name="zip_code" value="{{ $cinema->zip_code }}"
+            <input type="text" name="zip_code" value="{{ $theater->zip_code }}"
                    class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500">
         </div>
 

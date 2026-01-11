@@ -1,23 +1,47 @@
-<h1>Create a new cinema hall</h1>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 
-<form method="post" action="/halls">
-    @csrf
+<div class="container">
+    <div class="header">
+        <h1>Create a new cinema hall</h1>
+    </div>
 
-    <label>
-        Hall name
-        <input name="name" type="text" required>
-    </label>
+    @if ($errors->any())
+        <div class="error-box">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    <hr>
+    <form method="post" action="/halls">
+        @csrf
 
-    <div id="rows-container"></div>
+        <input type="hidden" name="theater_id" value="{{ $theater_id }}">
 
-    <a href="#" id="add-row">+ Add another row</a>
+        <div class="form-group">
+            <label>
+                Hall name
+                <input name="name" type="text" required>
+            </label>
+        </div>
 
-    <br><br>
+        <hr>
 
-    <button type="submit">Create</button>
-</form>
+        <div id="rows-container"></div>
+
+        <a href="#" id="add-row" class="btn btn-primary">
+            + Add another row
+        </a>
+
+        <br><br>
+
+        <button type="submit" class="btn btn-edit">
+            Create
+        </button>
+    </form>
+</div>
 
 <script>
     const rowsContainer = document.getElementById('rows-container');
