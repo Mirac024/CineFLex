@@ -65,9 +65,7 @@ class AdminsController extends Controller
         return view('Admins.EditAdmin', compact('admin'));
     }
 
-    /**
-     * Admin updaten
-     */
+   //admin updated
     public function update(Request $request, $id)
     {
         $admin = User::where('role', 'admin')->findOrFail($id);
@@ -85,9 +83,7 @@ class AdminsController extends Controller
         return redirect()->route('admins.index');
     }
 
-    /**
-     * Admin verwijderen
-     */
+   //verwijder
     public function destroy($id)
     {
         $admin = User::where('role', 'admin')->findOrFail($id);

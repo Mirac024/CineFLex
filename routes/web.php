@@ -1,17 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-//use App\Http\Controllers\LoginController;
-use App\Http\Controllers\FilmController;
-use App\Http\Controllers\GenreController;
-use App\Models\Film;
+use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
-use App\Http\Controllers\AdminsController;
+use App\Http\Controllers\FilmController;
+use App\Http\Controllers\GenreController;
 use App\Http\Controllers\locationController;
-
-use App\Http\Controllers\Auth\NewPasswordController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\NewPasswordController;
+use App\Models\Film;
+use Illuminate\Support\Facades\Route;
 
 
 
@@ -100,14 +97,14 @@ Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->nam
 Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
 //Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
 
-
-Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
-    ->middleware('guest')
-    ->name('password.request');
-
-Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
-    ->middleware('guest')
-    ->name('password.email');
+//
+//Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
+//    ->middleware('guest')
+//    ->name('password.request');
+//
+//Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+//    ->middleware('guest')
+//    ->name('password.email');
 
 Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
     ->middleware('guest')

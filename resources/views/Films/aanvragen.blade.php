@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Film Aanvragen</title>
-    <style>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    </style>
 </head>
 <body>
 @include('navbar')
@@ -32,15 +31,15 @@
 
                     @if($aanvraag->approval === null)
                         <div class="status-badge status-pending">
-                            ⏳ In afwachting
+                             In afwachting
                         </div>
                     @elseif($aanvraag->approval === 1)
                         <div class="status-badge status-accepted">
-                            ✓ Geaccepteerd
+                             Geaccepteerd
                         </div>
                     @else
                         <div class="status-badge status-rejected">
-                            ✕ Afgewezen
+                             Afgewezen
                         </div>
                     @endif
                 </div>
@@ -50,13 +49,13 @@
                         <form method="POST" action="/Films/accepteren/{{ $aanvraag->id }}" style="flex: 1;">
                             @csrf
                             <button type="submit" class="btn btn-accept">
-                                ✓ Accepteren
+                                 Accepteren
                             </button>
                         </form>
                         <form method="POST" action="/Films/weigeren/{{ $aanvraag->id }}" style="flex: 1;">
                             @csrf
                             <button type="submit" class="btn btn-reject">
-                                ✕ Weigeren
+                                 Weigeren
                             </button>
                         </form>
                     </div>

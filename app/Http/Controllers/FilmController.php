@@ -155,6 +155,7 @@ class FilmController extends Controller
         }
 
 
+
         $exists = \App\Models\RequestedFilm::where('film_id', $film_id)
             ->where('cinema_id', $user->theater_id)
             ->whereNull('approval')
@@ -187,9 +188,6 @@ class FilmController extends Controller
             'App\Models\Theater' => $aanvraag->theater->id,
             'expiration_date' => now()->addYear(),
         ]);
-
-
-
 
         try {
             Mail::to($aanvraag->user->email)->send(new FilmAanvraagGeaccepteerd($aanvraag));
