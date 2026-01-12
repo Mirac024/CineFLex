@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->foreignIdFor(City::class);
             $table->string('street_name');
-            $table->string('house_numbeer');
+            $table->string('house_number');
             $table->string('zip_code');
         });
     }

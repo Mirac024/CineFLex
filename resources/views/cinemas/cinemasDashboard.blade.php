@@ -26,55 +26,59 @@
         </div>
     </section>
 </header>
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 
-<div class="max-w-6xl mx-auto bg-white shadow-xl rounded-2xl p-8">
-    <div class="flex items-center justify-between mb-6">
-        <h1 class="text-3xl font-bold text-black">Cinemas</h1>
+<div class="container">
+    <div class="header">
+        <h1>Cinemas</h1>
 
-        <a href="{{ route('createcinema') }}"
-           class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition">
+        <a href="{{ route('createcinema') }}" class="btn btn-primary">
             + Create Cinema
         </a>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full border-collapse">
+    <div class="table-wrapper">
+        <table>
             <thead>
-            <tr class="bg-gray-200 text-left text-sm font-semibold text-black">
-                <th class="p-3">Name</th>
-                <th class="p-3">city</th>
-                <th class="p-3">Street</th>
-                <th class="p-3">House number</th>
-                <th class="p-3">Zipcode</th>
-                <th class="p-3 text-center">Edit</th>
-                <th class="p-3 text-center">Delete</th>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Street</th>
+                <th>House number</th>
+                <th>Zipcode</th>
+                <th>Halls</th>
+                <th class="center">Edit</th>
+                <th class="center">Delete</th>
             </tr>
             </thead>
 
-            <tbody class="divide-y">
-            @foreach($cinemas as $cinema)
-                <tr class="hover:bg-gray-100">
-                    <td class="p-3 font-medium text-black">{{ $cinema->name }}</td>
-                    <td class="p-3 font-medium text-black">
-                        {{ $cinema->city->name ?? 'Unknown city' }}
+            <tbody>
+            @foreach($theaters as $theater)
+                <tr>
+                    <td class="strong">{{ $theater->name }}</td>
+                    <td class="strong">
+                        {{ $theater->city->name ?? 'Unknown city' }}
+                    </td>
+                    <td>{{ $theater->street_name }}</td>
+                    <td>{{ $theater->house_number }}</td>
+                    <td>{{ $theater->zip_code }}</td>
+                    <td>
+                        <a href="{{ route('halls.index', ['theater_id' => $theater->id]) }}">
+                            View halls
+                        </a>
                     </td>
 
-                    <td class="p-3 text-gray-700">{{ $cinema->street_name }}</td>
-                    <td class="p-3 text-gray-700">{{ $cinema->house_numbeer }}</td>
-                    <td class="p-3 text-gray-700">{{ $cinema->zip_code }}</td>
-
-                    <td class="p-3 text-center">
-                        <a href="{{ route('cinema.edit', $cinema->id) }}"
-                           class="inline-block bg-orange-500 text-white px-3 py-1 rounded-md hover:bg-orange-600 transition">
+                    <td class="center">
+                        <a href="{{ route('cinema.edit', $theater->id) }}"
+                           class="btn btn-edit">
                             Edit
                         </a>
                     </td>
 
-                    <td class="p-3 text-center">
-                        <form method="POST" action="{{ route('cinema.delete', $cinema->id) }}">
+                    <td class="center">
+                        <form method="POST" action="{{ route('cinema.delete', $theater->id) }}">
                             @csrf
-                            <button type="submit"
-                                    class="bg-black text-white px-3 py-1 rounded-md hover:bg-gray-900 transition">
+                            <button type="submit" class="btn btn-delete">
                                 Delete
                             </button>
                         </form>
@@ -85,6 +89,7 @@
         </table>
     </div>
 </div>
+
 
 </body>
 </html>

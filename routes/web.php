@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HallsController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Middleware\CheckAdmin;
 use Illuminate\Support\Facades\Route;
@@ -19,19 +20,18 @@ Route::get('/', function () {
 });
 
 // centrale manager middleware hier kunnen alleen centrale managers dingen doen
-Route::middleware(CheckAdmin::class)->group(function () {
+/*Route::middleware(CheckAdmin::class)->group(function () {*/
     Route::resource('categories', CategoriesController::class);
-});
+    Route::resource('halls', HallsController::class);
+/*});*/
 
 Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
 Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
 Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'resetPasswordPage'])->name('password.reset');
 Route::post('/reset-password', [ForgotPasswordController::class, 'storeNewPassword'])->name('password updaten');
 
-
 Route::get('/login', [AuthController::class, 'show']);
 Route::post('/login', [AuthController::class, 'login']);
-
 
 Route::get('/films', [FilmController::class, 'index']);
 Route::get('/films/create', [FilmController::class, 'create']);
@@ -58,14 +58,10 @@ Route::get('/logout', function () {
 });
 
 Route::get('/Cinemas', [CinemaController::class, 'showCinemas'])->name('Cinemas');
-
 Route::get('/Cinemas/createcinema', [CinemaController::class, 'showCreateCinema'])->name('createcinema');
 Route::post('/Cinemas/createcinema', [CinemaController::class, 'CreateCinemas'])->name('createcinema.post');
-
 Route::get('/Cinemas/{id}/edit', [CinemaController::class, 'showEditCinema'])->name('cinema.edit');
 Route::post('/Cinemas/{id}/edit', [CinemaController::class, 'EditCinema'])->name('cinema.update');
-
-
 Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->name('cinema.delete');
 
 
