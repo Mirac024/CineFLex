@@ -15,9 +15,21 @@
 
     <h1 class="cfx-films-title">Films</h1>
 
-    <a href="/films/create" class="cfx-btn">
-        + Film toevoegen
-    </a>
+{{--     Debug info --}}
+    @php
+        $currentUser = null;
+        if(session('user_id')) {
+            $currentUser = \App\Models\User::find(session('user_id'));
+        }
+    @endphp
+
+
+    @if($currentUser && $currentUser->role == 'superadmin')
+        <a href="/Films/create" class="cfx-btn">
+            + Film toevoegen
+        </a>
+    @endif
+
 
     <div class="cfx-films-grid">
         @foreach ($films as $film)
@@ -38,9 +50,18 @@
                         {{ $film->age_rating }}+
                     </div>
 
-                    <a href="/films/{{ $film->id }}" class="cfx-btn">
+                    <a href="/Films/{{ $film->id }}" class="cfx-btn">
                         Zie meer
                     </a>
+
+                    @if($currentUser && $currentUser->role == 'admin')
+                        <form method="POST" action="/Films/aanvraag/{{ $film->id }}" class="cfx-inline">
+                            @csrf
+                            <button class="cfx-btn cfx-btn--danger">
+                                Aanvragen
+                            </button>
+                        </form>
+                    @endif
                 </div>
 
             </div>

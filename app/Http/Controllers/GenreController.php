@@ -14,7 +14,7 @@ class GenreController extends Controller
         }
 
         $genres = Genre::all();
-        return view('genres_view', compact('genres'));
+        return view('Genres.genres_view', compact('genres'));
     }
 
     public function create()
@@ -23,7 +23,7 @@ class GenreController extends Controller
             return redirect('/login');
         }
 
-        return view('genres_create');
+        return view('Genres.genres_create');
     }
 
     public function store(Request $request)
@@ -33,14 +33,14 @@ class GenreController extends Controller
         }
 
         $request->validate([
-            'name' => 'required|max:100|unique:genres,name',
+            'name' => 'required|max:100|unique:Genres,name',
         ]);
 
         Genre::create([
             'name' => $request->name,
         ]);
 
-        return redirect('/genres');
+        return redirect('/Genres');
     }
 
     public function edit($id)
@@ -50,7 +50,7 @@ class GenreController extends Controller
         }
 
         $genre = Genre::findOrFail($id);
-        return view('genres_edit', compact('genre'));
+        return view('Genres.genres_edit', compact('genre'));
     }
 
     public function update(Request $request, $id)
@@ -60,7 +60,7 @@ class GenreController extends Controller
         }
 
         $request->validate([
-            'name' => 'required|max:100|unique:genres,name,' . $id,
+            'name' => 'required|max:100|unique:Genres,name,' . $id,
         ]);
 
         $genre = Genre::findOrFail($id);
@@ -68,7 +68,7 @@ class GenreController extends Controller
             'name' => $request->name,
         ]);
 
-        return redirect('/genres');
+        return redirect('/Genres');
     }
 
     public function destroy($id)
@@ -80,6 +80,6 @@ class GenreController extends Controller
         $genre = Genre::findOrFail($id);
         $genre->delete();
 
-        return redirect('/genres');
+        return redirect('/Genres');
     }
 }

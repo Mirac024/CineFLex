@@ -5,6 +5,8 @@
     <title>Login</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
+@include('navbar')
+
 <body class="cfx-body">
 
 <div class="cfx-login-page">
@@ -44,6 +46,8 @@
                 Inloggen
             </button>
         </form>
+        <a href="{{ route('registratie.show') }}">ik heb nog geen account</a>
+
 
     </div>
 
