@@ -15,6 +15,11 @@ class Theater extends Model
         'zip_code',
     ];
 
+    public function admins()
+    {
+        return $this->hasMany(User::class);
+    }
+
     public function Halls()
     {
         return $this->hasMany(Hall::class);

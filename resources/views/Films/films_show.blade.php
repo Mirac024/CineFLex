@@ -12,7 +12,7 @@
 
 <div class="cfx-show-page">
 
-    <a href="/films" class="cfx-btn cfx-btn--ghost">← Terug</a>
+    <a href="/Films" class="cfx-btn cfx-btn--ghost">← Terug</a>
 
     <div class="cfx-show-card">
 
@@ -49,11 +49,23 @@
                         Verwijderen
                     </button>
                 </form>
+
             </div>
 
         </div>
+        <div class="theater-selector">
+            <label for="theater-select">Kies een bioscoop:</label>
+            <select id="theater-select" onchange="window.location.href='?theater_id=' + this.value">
+                <option value="">-- Selecteer bioscoop --</option>
+                @foreach($theaters as $theater)
+                    <option value="{{ $theater->id }}" {{ request('theater_id') == $theater->id ? 'selected' : '' }}>
+                        {{ $theater->name }} - {{ $theater->city->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
 
-    </div>
+
 
 </div>
 

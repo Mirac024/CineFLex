@@ -19,7 +19,7 @@
         </div>
     @endif
 
-    <form method="POST" action="/genres" class="cfx-form-card">
+    <form method="POST" action="/Genres" class="cfx-form-card">
         @csrf
 
         <div class="cfx-form-group">
@@ -28,7 +28,7 @@
         </div>
 
         <button class="cfx-btn">Opslaan</button>
-        <a href="/genres" class="cfx-btn cfx-btn--ghost">Annuleren</a>
+        <a href="/Genres" class="cfx-btn cfx-btn--ghost">Annuleren</a>
     </form>
 
 </div>

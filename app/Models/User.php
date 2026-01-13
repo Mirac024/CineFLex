@@ -12,7 +12,12 @@ use Symfony\Polyfill\Uuid\Uuid;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+
+
+    public $incrementing = false;
+    protected $keyType = 'string';
+
+/** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
     use HasUlids;
 
@@ -29,8 +34,18 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'theater_id',
     ];
+    public function getNameAttribute()
+    {
+        $parts = array_filter([
+            $this->first_name,
+            $this->middle_name,
+            $this->last_name
+        ]);
 
+        return implode(' ', $parts);
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -64,6 +79,11 @@ class User extends Authenticatable
     public function RequestedFilm()
     {
         return $this->hasMany(RequestedFilm::class);
+    }
+
+    public function theater()
+    {
+        return $this->belongsTo(Theater::class);
     }
 
     public $timestamps = false;

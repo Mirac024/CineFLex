@@ -3,6 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Models\Film;
+use App\Models\Theater;
 
 return new class extends Migration
 {
@@ -13,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('owned_films', function (Blueprint $table) {
             $table->id();
-            $table->foreignId(App\Models\Film::class);
-            $table->foreignId(App\Models\Theater::class);
+            $table->foreignIdFor(Film::class);
+            $table->foreignIdFor(Theater::class);
             $table->dateTime('expiration_date');
         });
     }

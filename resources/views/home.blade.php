@@ -24,7 +24,7 @@
                 {{ $films[0]->age_rating }}+
             </p>
 
-            <a href="/films/{{ $films[0]->id }}" class="cfx-btn cfx-btn--hero">
+            <a href="/Films/{{ $films[0]->id }}" class="cfx-btn cfx-btn--hero">
                 Bekijk film
             </a>
         </div>
@@ -37,7 +37,7 @@
 
     <div class="cfx-home-film-row">
         @foreach($films as $film)
-            <a href="/films/{{ $film->id }}" class="cfx-home-film-card">
+            <a href="/Films/{{ $film->id }}" class="cfx-home-film-card">
                 <img src="{{ asset('storage/'.$film->front_cover) }}"
                      alt="{{ $film->title }}">
 

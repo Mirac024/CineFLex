@@ -20,37 +20,43 @@ class AdminsController extends Controller
 
     public function create()
     {
-        return view('Admins.CreateAdmin');
+        $theaters = \App\Models\Theater::all();
+
+        return view('Admins.CreateAdmin', compact('theaters'));
     }
+
 
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'email'        => 'required|string|email|max:255|unique:users,email',
-            'password'     => 'required|string|confirmed|min:8',
+            'email'        => 'required|email|unique:users,email',
             'first_name'   => 'required|string|max:255',
             'middle_name'  => 'nullable|string|max:255',
             'last_name'    => 'required|string|max:255',
             'phone_number' => 'required|string|max:255',
+            'theater_id'   => 'required|exists:theaters,id',
         ]);
 
-        User::create([
+
+        $admin = User::create([
             'first_name'   => $data['first_name'],
-            'middle_name'  => $data['middle_name'] ?? null,
+            'middle_name'  => $data['middle_name'],
             'last_name'    => $data['last_name'],
             'email'        => $data['email'],
             'phone_number' => $data['phone_number'],
-            'password'     => Hash::make($data['password']),
-            'role'         => Roles::MANAGER
+            'theater_id'   => $data['theater_id'],
+            'role'         => 'admin',
+        ]);
+        Password::sendResetLink([
+            'email' => $admin->email
         ]);
 
         return redirect()->route('admins.index');
+
     }
 
-    /**
-     * Formulier: admin bewerken
-     */
+
     public function edit($id)
     {
         $admin = User::where('role', 'admin')->findOrFail($id);
@@ -58,9 +64,7 @@ class AdminsController extends Controller
         return view('Admins.EditAdmin', compact('admin'));
     }
 
-    /**
-     * Admin updaten
-     */
+   //admin updated
     public function update(Request $request, $id)
     {
         $admin = User::where('role', 'admin')->findOrFail($id);
@@ -78,9 +82,7 @@ class AdminsController extends Controller
         return redirect()->route('admins.index');
     }
 
-    /**
-     * Admin verwijderen
-     */
+   //verwijder
     public function destroy($id)
     {
         $admin = User::where('role', 'admin')->findOrFail($id);

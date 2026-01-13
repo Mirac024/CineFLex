@@ -13,7 +13,7 @@ class CinemaController extends Controller
     {
         $cities = City::all();
 
-        return view('cinemas.cinemaCreate', compact('cities'));
+        return view('Cinemas.cinemaCreate', compact('cities'));
     }
 
     public function showCinemas()

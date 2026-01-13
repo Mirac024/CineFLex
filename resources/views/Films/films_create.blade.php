@@ -19,7 +19,7 @@
         </div>
     @endif
 
-    <form class="cfx-create-form" method="POST" action="/films" enctype="multipart/form-data">
+    <form class="cfx-create-form" method="POST" action="/Films" enctype="multipart/form-data">
         @csrf
 
         <div class="cfx-form-group">
@@ -58,7 +58,7 @@
 
         <button class="cfx-btn">Opslaan</button>
 
-        <a href="/films" class="cfx-btn cfx-btn-secondary">Annuleren</a>
+        <a href="/Films" class="cfx-btn cfx-btn-secondary">Annuleren</a>
     </form>
 
 </div>

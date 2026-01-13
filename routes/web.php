@@ -10,7 +10,8 @@ use App\Http\Controllers\GenreController;
 use App\Models\Film;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
-use App\Http\Controllers\AdminsController;
+use App\Http\Controllers\FilmController;
+use App\Http\Controllers\GenreController;
 use App\Http\Controllers\locationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 
@@ -41,13 +42,28 @@ Route::get('/films/{id}/edit', [FilmController::class, 'edit']);
 Route::put('/films/{id}', [FilmController::class, 'update']);
 Route::delete('/films/{id}', [FilmController::class, 'destroy']);
 
-Route::get('/genres', [GenreController::class, 'index']);
-Route::get('/genres/create', [GenreController::class, 'create']);
-Route::post('/genres', [GenreController::class, 'store']);
+Route::get('/Films', [FilmController::class, 'index']);
+Route::get('/Films/create', [FilmController::class, 'create']);
+Route::get('/Films/aanvragen', [FilmController::class, 'Showaanvragen']);
+Route::post('/Films', [FilmController::class, 'store']);
+Route::get('/Films/{id}', [FilmController::class, 'show']);
+Route::get('/Films/{id}/edit', [FilmController::class, 'edit']);
+Route::put('/Films/{id}', [FilmController::class, 'update']);
+Route::delete('/Films/{id}', [FilmController::class, 'destroy']);
 
-Route::get('/genres/{id}/edit', [GenreController::class, 'edit']);
-Route::put('/genres/{id}', [GenreController::class, 'update']);
-Route::delete('/genres/{id}', [GenreController::class, 'destroy']);
+Route::post('/Films/aanvraag/{id}', [FilmController::class, 'aanvraag']);
+Route::post('/Films/accepteren/{id}', [FilmController::class, 'accepteren']);
+
+
+
+
+Route::get('/Genres', [GenreController::class, 'index']);
+Route::get('/Genres/create', [GenreController::class, 'create']);
+Route::post('/Genres', [GenreController::class, 'store']);
+
+Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
+Route::put('/Genres/{id}', [GenreController::class, 'update']);
+Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
 
 
 
@@ -66,14 +82,14 @@ Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->
 
 
 //location
-Route::get('/locations/locationDashboard', [LocationController::class, 'showLocation'])->name('locations');
-Route::get('/locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
-Route::get('/locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
+Route::get('/Locations', [LocationController::class, 'showLocation'])->name('Locations');
+Route::get('/Locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
+Route::get('/Locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
 
 
-Route::post('/locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
-Route::post('/locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
-Route::post('/locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
+Route::post('/Locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
+Route::post('/Locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
+Route::post('/Locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
 
 
 
@@ -95,4 +111,31 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 // Registratie routes
 Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');
 Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
-//Route::post('/registratie', [ForgotPasswordController::class, 'registratie'])->name('registratie');
+//Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
+
+//
+//Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
+//    ->middleware('guest')
+//    ->name('password.request');
+//
+//Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+//    ->middleware('guest')
+//    ->name('password.email');
+
+Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
+    ->middleware('guest')
+    ->name('password.reset');
+
+Route::post('/reset-password', [NewPasswordController::class, 'store'])
+    ->middleware('guest')
+    ->name('password.update');
+
+
+
+
+
+Route::post('/Films/aanvraag/{id}', [FilmController::class, 'aanvraag'])->name('films.aanvraag');
+Route::post('/Films/accepteren/{id}', [FilmController::class, 'accepteren'])->name('films.accepteren');
+Route::post('/Films/weigeren/{id}', [FilmController::class, 'weigeren'])->name('films.weigeren');
+Route::get('/Films/mijn-aanvragen', [FilmController::class, 'mijnAanvragen'])->name('films.mijnAanvragen');
+Route::get('/Films/aanvragen', [FilmController::class, 'showAanvragen'])->name('films.showAanvragen');
