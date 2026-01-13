@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use App\Enums\Roles;
 
 class AuthController extends Controller
 {
@@ -40,15 +41,15 @@ class AuthController extends Controller
         session(['user_id' => $user->id]);
 
 
-        if ($user->role === 'admin') {
+        if ($user->role === Roles::MANAGER) {
             return redirect('/Films');
         }
 
-        if ($user->role === 'superadmin') {
+        if ($user->role === Roles::ADMIN) {
             return redirect('/Films');
         }
 
-        if ($user->role === 'user') {
+        if ($user->role === Roles::CUSTOMER) {
             return redirect('/');
         }
 
@@ -80,7 +81,7 @@ class AuthController extends Controller
             'email'        => $data['email'],
             'phone_number' => $data['phone_number'],
             'password'     => Hash::make($data['password']),
-            'role'         => 'user',
+            'role'         => Roles::CUSTOMER,
         ]);
 //        Auth::login($user);
 //        $request->session()->regenerate();

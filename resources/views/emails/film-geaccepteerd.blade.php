@@ -5,11 +5,11 @@
 </head>
 <body>
 <div class="container">
-    <h1>🎉 Aanvraag Geaccepteerd!</h1>
+    <h1> aanvraag geaccepteerd!</h1>
 
     <p>Beste {{ $aanvraag->user->name }},</p>
 
-    <p>Goed nieuws! Je aanvraag voor de film is geaccepteerd.</p>
+    <p>Goed nieuws, Je aanvraag voor de film is geaccepteerd</p>
 
     <div class="film-info">
         <p><span class="label">Film:</span> <span class="value">{{ $aanvraag->film->title }}</span></p>

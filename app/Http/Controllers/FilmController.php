@@ -184,8 +184,8 @@ class FilmController extends Controller
         $aanvraag->save();
 
         OwnedFilm::create([
-            'App\Models\Film' => $aanvraag->film->id,
-            'App\Models\Theater' => $aanvraag->theater->id,
+            'film_id' => $aanvraag->film->id,
+            'theater_id' => $aanvraag->theater->id,
             'expiration_date' => now()->addYear(),
         ]);
 

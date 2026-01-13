@@ -9,8 +9,8 @@ class OwnedFilm extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'App\Models\Film',
-        'App\Models\Theater',
+        'film_id',
+        'theater_id',
         'expiration_date',
     ];
 

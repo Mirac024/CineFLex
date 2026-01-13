@@ -7,6 +7,7 @@
 
         @vite('resources/css/app.css')
     </head>
+    @include('navbar')
     <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
     <div class="w-full max-w-md bg-white shadow-lg rounded-xl p-8">

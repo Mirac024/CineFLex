@@ -66,7 +66,7 @@ Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->
 
 
 //location
-Route::get('/Locations/locationDashboard', [LocationController::class, 'showLocation'])->name('Locations');
+Route::get('/Locations', [LocationController::class, 'showLocation'])->name('Locations');
 Route::get('/Locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
 Route::get('/Locations/locationCreate', [LocationController::class, 'ShowCreateLocation'])->name('locationCreate');
 

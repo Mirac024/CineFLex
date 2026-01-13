@@ -15,7 +15,7 @@
 
     <h1 class="cfx-films-title">Films</h1>
 
-    {{-- Debug info --}}
+{{--     Debug info --}}
     @php
         $currentUser = null;
         if(session('user_id')) {

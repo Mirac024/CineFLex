@@ -10,6 +10,7 @@
 <body>
 @include('navbar')
 
+
 <div class="container">
     <h1>Film Aanvragen</h1>
 
