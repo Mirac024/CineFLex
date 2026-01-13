@@ -81,7 +81,7 @@ class AuthController extends Controller
             'email'        => $data['email'],
             'phone_number' => $data['phone_number'],
             'password'     => Hash::make($data['password']),
-            'role'         => Roles::CUSTOMER,
+            'role'         => Roles::CUSTOMER
         ]);
 //        Auth::login($user);
 //        $request->session()->regenerate();

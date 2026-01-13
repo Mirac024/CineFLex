@@ -1,26 +1,46 @@
 <?php
 
-use App\Http\Controllers\AdminsController;
+use App\Http\Controllers\HallsController;
+use App\Http\Controllers\CategoriesController;
+use App\Http\Middleware\CheckAdmin;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\FilmController;
+use App\Http\Controllers\GenreController;
+use App\Models\Film;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\locationController;
-use App\Http\Controllers\NewPasswordController;
-use App\Models\Film;
-use Illuminate\Support\Facades\Route;
-
-
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
 Route::get('/', function () {
     $films = Film::latest()->take(10)->get();
     return view('home', compact('films'));
 });
 
+// centrale manager middleware hier kunnen alleen centrale managers dingen doen
+/*Route::middleware(CheckAdmin::class)->group(function () {*/
+    Route::resource('categories', CategoriesController::class);
+    Route::resource('halls', HallsController::class);
+/*});*/
 
+Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
+Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
+Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'resetPasswordPage'])->name('password.reset');
+Route::post('/reset-password', [ForgotPasswordController::class, 'storeNewPassword'])->name('password updaten');
 
-Route::get('/login', [AuthController::class, 'show'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/login', [AuthController::class, 'show']);
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::get('/films', [FilmController::class, 'index']);
+Route::get('/films/create', [FilmController::class, 'create']);
+Route::post('/films', [FilmController::class, 'store']);
+Route::get('/films/{id}', [FilmController::class, 'show']);
+Route::get('/films/{id}/edit', [FilmController::class, 'edit']);
+Route::put('/films/{id}', [FilmController::class, 'update']);
+Route::delete('/films/{id}', [FilmController::class, 'destroy']);
 
 Route::get('/Films', [FilmController::class, 'index']);
 Route::get('/Films/create', [FilmController::class, 'create']);
@@ -54,14 +74,10 @@ Route::get('/logout', function () {
 });
 
 Route::get('/Cinemas', [CinemaController::class, 'showCinemas'])->name('Cinemas');
-
 Route::get('/Cinemas/createcinema', [CinemaController::class, 'showCreateCinema'])->name('createcinema');
 Route::post('/Cinemas/createcinema', [CinemaController::class, 'CreateCinemas'])->name('createcinema.post');
-
 Route::get('/Cinemas/{id}/edit', [CinemaController::class, 'showEditCinema'])->name('cinema.edit');
 Route::post('/Cinemas/{id}/edit', [CinemaController::class, 'EditCinema'])->name('cinema.update');
-
-
 Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->name('cinema.delete');
 
 
@@ -88,9 +104,9 @@ Route::post('/admins/{id}/delete', [AdminsController::class, 'destroy'])->name('
 
 
 // Login routes
-//route::get('/Auth', [AuthController::class, 'index'])->name('login');
-////Route::get('/login', [AuthController::class, 'index'])->name('login');
-//Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+route::get('/Auth', [AuthController::class, 'index'])->name('login');
+//Route::get('/login', [ForgotPasswordController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 // Registratie routes
 Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');

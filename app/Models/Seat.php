@@ -16,4 +16,6 @@ class Seat extends Model
     {
         return $this->hasMany(OrderedSeat::class);
     }
+
+    public $timestamps = false;
 }

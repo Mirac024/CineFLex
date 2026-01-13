@@ -22,8 +22,7 @@ class locationController extends Controller
         return view('Locations.locationCreate');
     }
 
-
-    //create Locations function
+    //create locations function
     public function CreateLocation(Request $request){
         $newcity = $request->validate([
             'name' => 'required|string',
