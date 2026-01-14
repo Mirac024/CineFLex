@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\HallsController;
 use App\Http\Controllers\CategoriesController;
+use App\Http\Controllers\NewPasswordController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\CheckAdmin;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
@@ -10,8 +13,6 @@ use App\Http\Controllers\GenreController;
 use App\Models\Film;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CinemaController;
-use App\Http\Controllers\FilmController;
-use App\Http\Controllers\GenreController;
 use App\Http\Controllers\locationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 
@@ -20,11 +21,21 @@ Route::get('/', function () {
     return view('home', compact('films'));
 });
 
+Route::get('/profile', [ProfileController::class, 'index']);
+
 // centrale manager middleware hier kunnen alleen centrale managers dingen doen
-/*Route::middleware(CheckAdmin::class)->group(function () {*/
+Route::middleware(CheckAdmin::class)->group(function () {
     Route::resource('categories', CategoriesController::class);
     Route::resource('halls', HallsController::class);
-/*});*/
+
+    Route::get('/Genres', [GenreController::class, 'index']);
+    Route::get('/Genres/create', [GenreController::class, 'create']);
+    Route::post('/Genres', [GenreController::class, 'store']);
+
+    Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
+    Route::put('/Genres/{id}', [GenreController::class, 'update']);
+    Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
+});
 
 Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
 Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
@@ -54,20 +65,6 @@ Route::delete('/Films/{id}', [FilmController::class, 'destroy']);
 Route::post('/Films/aanvraag/{id}', [FilmController::class, 'aanvraag']);
 Route::post('/Films/accepteren/{id}', [FilmController::class, 'accepteren']);
 
-
-
-
-Route::get('/Genres', [GenreController::class, 'index']);
-Route::get('/Genres/create', [GenreController::class, 'create']);
-Route::post('/Genres', [GenreController::class, 'store']);
-
-Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
-Route::put('/Genres/{id}', [GenreController::class, 'update']);
-Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
-
-
-
-
 Route::get('/logout', function () {
     session()->forget('user_id');
     return redirect('/login');
@@ -80,7 +77,6 @@ Route::get('/Cinemas/{id}/edit', [CinemaController::class, 'showEditCinema'])->n
 Route::post('/Cinemas/{id}/edit', [CinemaController::class, 'EditCinema'])->name('cinema.update');
 Route::post('/Cinemas/{id}/delete', [CinemaController::class, 'deleteCinema'])->name('cinema.delete');
 
-
 //location
 Route::get('/Locations', [LocationController::class, 'showLocation'])->name('Locations');
 Route::get('/Locations/{id}/locationEdit', [LocationController::class, 'ShowEditLocation'])->name('locationEdit');
@@ -90,8 +86,6 @@ Route::get('/Locations/locationCreate', [LocationController::class, 'ShowCreateL
 Route::post('/Locations/{id}/locationDelete', [LocationController::class, 'DeleteLocation'])->name('deletelocation');
 Route::post('/Locations/{id}/locationEdit', [LocationController::class, 'EditLocation'])->name('locationEdit');
 Route::post('/Locations/locationCreate', [LocationController::class, 'CreateLocation'])->name('createlocation.post');
-
-
 
 // Admin routes
 Route::get('/admins', [AdminsController::class, 'index'])->name('admins.index');
@@ -129,10 +123,6 @@ Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
 Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->middleware('guest')
     ->name('password.update');
-
-
-
-
 
 Route::post('/Films/aanvraag/{id}', [FilmController::class, 'aanvraag'])->name('films.aanvraag');
 Route::post('/Films/accepteren/{id}', [FilmController::class, 'accepteren'])->name('films.accepteren');

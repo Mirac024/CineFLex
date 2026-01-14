@@ -13,5 +13,3 @@
     <p>wish to delete this category?</p>
     <button onclick="return confirm('are you sure?')">Delete this</button>
 </form>
-
-

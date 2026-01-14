@@ -14,18 +14,16 @@
 
 
         <a href="/" class="cfx-navbar-link">Films</a>
-        @if($currentUser && $currentUser->role == 'admin')
+        @if($currentUser && $currentUser->role == \App\Enums\Roles::MANAGER)
             <a href="/Films" class="cfx-navbar-link">Films</a>
-
         @endif
 
-        @if($currentUser && $currentUser->role == 'superadmin')
+        @if($currentUser && $currentUser->role == \App\Enums\Roles::ADMIN)
             <a href="/Films/aanvragen" class="cfx-navbar-link">inbox</a>
             <a href="/Genres" class="cfx-navbar-link">Genres</a>
             <a href="/admins" class="cfx-navbar-link">admins</a>
             <a href="/Cinemas" class="cfx-navbar-link">Cinemas</a>
             <a href="/Locations" class="cfx-navbar-link">cities</a>
-
         @endif
     </div>
 
