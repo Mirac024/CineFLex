@@ -13,7 +13,7 @@
     <div class="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
         <h2 class="text-3xl font-bold text-center mb-6 text-black">Register</h2>
 
-        <form action="{{ route('registratie') }}" method="POST" class="space-y-4">
+        <form action="/register" method="POST" class="space-y-4">
             @csrf
 
             <div>
@@ -72,6 +72,5 @@
 
         </form>
     </div>
-
     </body>
-    </html>
+</html>
