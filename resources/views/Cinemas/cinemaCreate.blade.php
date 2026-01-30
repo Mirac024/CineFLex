@@ -10,6 +10,10 @@
 
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
+@if ($errors->any())
+    <div class="error">{{ $errors->first() }}</div>
+@endif
+
 <div class="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
     <h1 class="text-3xl font-bold text-center text-black mb-6">
         Create a Cinema
@@ -72,7 +76,7 @@
             </label>
             <input
                 type="number"
-                name="house_numbeer"
+                name="house_number"
                 placeholder="Enter house number"
                 class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
             >
