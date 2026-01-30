@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Enums\Roles;
+use Illuminate\Support\Facades\Password;
 
 class AdminsController extends Controller
 {

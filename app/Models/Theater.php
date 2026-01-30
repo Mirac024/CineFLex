@@ -11,7 +11,7 @@ class Theater extends Model
         'name',
         'city_id',
         'street_name',
-        'house_numbeer',
+        'house_number',
         'zip_code',
     ];
 

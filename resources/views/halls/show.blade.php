@@ -7,6 +7,11 @@
         <a href="{{ route('halls.edit', $hall) }}" class="btn btn-edit">
             Edit hall
         </a>
+
+        {{--<a href="{{ route('halls.index', ['$theater_id' => $theater]) }}"
+           class="btn btn-primary">
+            return to theater
+        </a>--}}
     </div>
 
     @foreach ($seats as $rowNumber => $rowSeats)

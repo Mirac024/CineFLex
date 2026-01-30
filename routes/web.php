@@ -24,7 +24,7 @@ Route::get('/', function () {
 Route::get('/profile', [ProfileController::class, 'index']);
 
 // centrale manager middleware hier kunnen alleen centrale managers dingen doen
-Route::middleware(CheckAdmin::class)->group(function () {
+/*Route::middleware(CheckAdmin::class)->group(function () {*/
     Route::resource('categories', CategoriesController::class);
     Route::resource('halls', HallsController::class);
 
@@ -35,7 +35,7 @@ Route::middleware(CheckAdmin::class)->group(function () {
     Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
     Route::put('/Genres/{id}', [GenreController::class, 'update']);
     Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
-});
+/*});*/
 
 Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
 Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
@@ -95,8 +95,6 @@ Route::post('/admins', [AdminsController::class, 'store'])->name('admins.store')
 Route::post('/admins/{id}/update', [AdminsController::class, 'update'])->name('admins.update');
 Route::post('/admins/{id}/delete', [AdminsController::class, 'destroy'])->name('admins.delete');
 
-
-
 // Login routes
 route::get('/Auth', [AuthController::class, 'index'])->name('login');
 //Route::get('/login', [ForgotPasswordController::class, 'index'])->name('login');
@@ -104,7 +102,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
 // Registratie routes
 Route::get('/registratie', [AuthController::class, 'showRegistrationForm'])->name('registratie.show');
-Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
+Route::post('/register', [AuthController::class, 'registratie'])->name('registratie');
 //Route::post('/registratie', [AuthController::class, 'registratie'])->name('registratie');
 
 //
@@ -116,11 +114,11 @@ Route::post('/registratie', [AuthController::class, 'registratie'])->name('regis
 //    ->middleware('guest')
 //    ->name('password.email');
 
-Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
+Route::get('/new-password/{token}', [NewPasswordController::class, 'create'])
     ->middleware('guest')
     ->name('password.reset');
 
-Route::post('/reset-password', [NewPasswordController::class, 'store'])
+Route::post('/new-password', [NewPasswordController::class, 'store'])
     ->middleware('guest')
     ->name('password.update');
 

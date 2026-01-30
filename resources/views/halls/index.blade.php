@@ -1,5 +1,4 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 <div class="container">
     <div class="header">
         <h1>Hallo Zalen amigos</h1>
@@ -14,7 +13,7 @@
         <table class="hall-table">
             <thead>
             <tr>
-                <th>Hall Naam</th>
+                <th>Hall Name</th>
                 <th class="center">Actions</th>
             </tr>
             </thead>

@@ -37,13 +37,13 @@ class CinemaController extends Controller
             'name' => 'required|string',
             'city_id' => 'required|exists:cities,id',
             'street_name' => 'required|string',
-            'house_numbeer' => 'required|numeric',
+            'house_number' => 'required|numeric',
             'zip_code' => 'required|string',
         ]);
 
         $newTheater = Theater::create($data);
 
-        return redirect()->route('Cinemas')->with('success', 'Account succesvol aangemaakt!');
+        return redirect()->route('Cinemas')->with('success', 'Theater succesfully created!');
     }
 
     public function EditCinema(Request $request, $id)

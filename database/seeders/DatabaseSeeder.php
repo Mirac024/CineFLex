@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Film;
 use App\Models\Theater;
+use App\Models\User;
 use App\Models\City;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -47,5 +48,6 @@ class DatabaseSeeder extends Seeder
             'house_number' => '12',
             'zip_code' => '1234KR',
         ]);
+
     }
 }
