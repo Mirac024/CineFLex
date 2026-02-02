@@ -67,18 +67,21 @@ class HallsController extends Controller
             ->with('success', 'Hall created successfully');
     }
 
-    public function show(Hall $hall)
+    public function show(Hall $hall, Request $request)
    {
+
+       $theater = $request->theater_id;
+
        $seats = Seat::where('hall_id', $hall->id)
            ->orderBy('seat_row')
            ->orderBy('seat_number')
            ->get()
            ->groupBy('seat_row');
 
-       return view('halls.show', compact('hall', 'seats'));
+       return view('halls.show', compact('hall', 'seats', 'theater'));
    }
 
-   public function edit(Hall $hall)
+   public function edit(Hall $hall, Request $request)
    {
        $rows = Seat::where('hall_id', $hall->id)
            ->select('seat_row', DB::raw('COUNT(*) as seats'))

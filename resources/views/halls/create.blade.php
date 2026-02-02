@@ -3,6 +3,11 @@
 <div class="container">
     <div class="header">
         <h1>Create a new cinema hall</h1>
+
+        <a href="{{ route('halls.index', $theater_id) }}"
+           class="btn btn-primary">
+            return to all halls
+        </a>
     </div>
 
     @if ($errors->any())

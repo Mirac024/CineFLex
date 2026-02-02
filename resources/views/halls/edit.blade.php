@@ -4,6 +4,11 @@
         <h1>Edit cinema hall</h1>
     </div>
 
+    <a href="{{ route('halls.show', $hall, ['theater_id' => $hall->theater_id]) }}"
+       class="btn btn-primary">
+        return to hall
+    </a>
+
     @if ($errors->any())
         <div style="color:red">
             <ul>
@@ -29,7 +34,9 @@
 
         <div id="rows-container"></div>
 
-        <a href="#" id="add-row" class="btn btn-primary">+ Add another row</a>
+        <a href="#" id="add-row" class="btn btn-primary">
+            + Add another row
+        </a>
 
         <br><br>
 
@@ -62,7 +69,7 @@
                 Seats in this row
                 <input type="number" min="1" required value="${seats}">
             </label>
-            <a href="#" class="btn btn-delete remove-row">Remove</a>
+            <a href="#" class="remove-row">Remove</a>
             <br><br>
         `;
 

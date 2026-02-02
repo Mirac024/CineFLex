@@ -26,6 +26,7 @@ Route::get('/profile', [ProfileController::class, 'index']);
 // centrale manager middleware hier kunnen alleen centrale managers dingen doen
 /*Route::middleware(CheckAdmin::class)->group(function () {*/
     Route::resource('categories', CategoriesController::class);
+
     Route::resource('halls', HallsController::class);
 
     Route::get('/Genres', [GenreController::class, 'index']);

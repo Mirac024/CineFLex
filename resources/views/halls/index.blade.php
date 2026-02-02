@@ -7,6 +7,10 @@
            class="btn btn-primary">
             Add Hall
         </a>
+        <a href="{{ route('Cinemas') }}"
+            class="btn btn-primary">
+            Back to all theaters
+        </a>
     </div>
 
     @foreach($halls as $hall)
@@ -22,7 +26,7 @@
                 <td>{{ $hall->name }}</td>
 
                 <td class="center">
-                    <a href="{{ route('halls.show', $hall) }}"
+                    <a href="{{ route('halls.show', $hall, ['theater_id' => $theater_id]) }}"
                        class="btn btn-edit">
                         View
                     </a>
