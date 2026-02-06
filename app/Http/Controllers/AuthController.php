@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Enums\Roles;
+use Illuminate\Validation\Rules\Enum;
 
 class AuthController extends Controller
 {
-
     public function show()
     {
         return view('Auth.login');
@@ -18,30 +18,51 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $email = $request->email;
-        $password = $request->password;
-
-        $user = User::where('email', $email)->first();
-
+        $user = User::where('email', $request->email)->first();
 
         if (!$user) {
             return back()->withErrors([
-                'email' => 'User bestaat niet'
+                'email' => "User doesn't exist"
             ]);
         }
 
-
-        if (!Hash::check($password, $user->password)) {
+        if (!Hash::check($request->password, $user->password)) {
             return back()->withErrors([
-                'email' => 'Wachtwoord is fout'
+                'email' => "password is incorrect"
             ]);
         }
 
+        Auth::login($user);
 
-        session(['user_id' => $user->id]);
+        $request->session()->regenerate();
+
+        return redirect()->route('profile.index');
 
 
-        if ($user->role === Roles::MANAGER) {
+        /* $redirect = redirect()->route('profile.index');*/
+
+        /*if (session()->has('url.intended')) {
+            $redirect = redirect()->intended();
+        } else {
+            $redirect = redirect()->route('profile.index');
+        }*/
+
+
+        /*$role = Roles::from($user->role);
+        // Enum::from translate de variable naar enum case
+
+        switch ($role) {
+            case Roles::ADMIN:
+                return redirect('/profile');
+            case Roles::MANAGER:
+                return redirect('/profile');
+            case Roles::EMPLOYEE:
+                return redirect('/profile');
+            case Roles::CUSTOMER:
+                return redirect('/profile');
+        }*/
+
+        /*if ($user->role === Roles::MANAGER) {
             return redirect('/Films');
         }
 
@@ -51,11 +72,10 @@ class AuthController extends Controller
 
         if ($user->role === Roles::CUSTOMER) {
             return redirect('/');
-        }
+        }*/
 
-        return redirect('/');
+        /*        return redirect('/');*/
     }
-
 
     public function showRegistrationForm()
     {
