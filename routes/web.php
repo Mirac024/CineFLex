@@ -21,21 +21,22 @@ Route::get('/', function () {
     return view('home', compact('films'));
 });
 
-Route::get('/profile', [ProfileController::class, 'index']);
 
 // centrale manager middleware hier kunnen alleen centrale managers dingen doen
 /*Route::middleware(CheckAdmin::class)->group(function () {*/
-    Route::resource('categories', CategoriesController::class);
-    Route::resource('halls', HallsController::class);
+Route::resource('categories', CategoriesController::class);
+Route::resource('halls', HallsController::class);
 
-    Route::get('/Genres', [GenreController::class, 'index']);
-    Route::get('/Genres/create', [GenreController::class, 'create']);
-    Route::post('/Genres', [GenreController::class, 'store']);
+Route::get('/Genres', [GenreController::class, 'index']);
+Route::get('/Genres/create', [GenreController::class, 'create']);
+Route::post('/Genres', [GenreController::class, 'store']);
 
-    Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
-    Route::put('/Genres/{id}', [GenreController::class, 'update']);
-    Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
+Route::get('/Genres/{id}/edit', [GenreController::class, 'edit']);
+Route::put('/Genres/{id}', [GenreController::class, 'update']);
+Route::delete('/Genres/{id}', [GenreController::class, 'destroy']);
 /*});*/
+
+Route::resource('/profile', ProfileController::class)->only(['index']);
 
 Route::get('/forgot-password', [ForgotPasswordController::class,  'forgotPasswordPage'])->name('the page for people that forgot their password. input their email here');
 Route::post('requestReset', [ForgotPasswordController::class, 'requestReset'])->name('function logic to trigger mail being sent for password change');
