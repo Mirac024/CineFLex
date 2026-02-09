@@ -17,7 +17,7 @@ class CheckAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (!$request->user() || !$request->user()->hasRole(Roles::ADMIN)) {
-            return redirect('/');
+            return redirect('login');
             // return redirect('no-permission-error-page')->with('error', 'Unauthorised access');
         }
 
